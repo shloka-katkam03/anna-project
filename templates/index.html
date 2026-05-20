@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Anna Project</title>
+
+    <style>
+
+        body{
+            margin:0;
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            padding-left: 80px;
+
+        
+    
+            overflow:hidden;
+
+            background-image:url("{{ url_for('static', filename='images/village.jpg') }}");
+            background-size:cover;
+            background-position:center;
+            
+
+            font-family:Arial, sans-serif;
+
+        }
+
+        /* Blur background */
+
+        body::before{
+            content:"";
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+
+            background-image:url("{{ url_for('static', filename='images/village.jpg') }}");
+            background-size:cover;
+            background-position:center;
+
+            filter:blur(6px);
+            transform:scale(1.1);
+
+            z-index:-2;
+        }
+
+        /* Dark overlay */
+
+        body::after{
+            content:"";
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+
+            background:rgba(0,0,0,0.25);
+
+            z-index:-1;
+        }
+
+        .container{
+            width:520px;
+
+            background:rgba(0,0,0,0.45);
+
+            backdrop-filter:blur(18px);
+
+            border-radius:30px;
+
+            padding:35px;
+
+            color:white;
+
+            border:1px solid rgba(255,255,255,0.15);
+
+            box-shadow:0 10px 40px rgba(0,0,0,0.5);
+
+            transform: scale(1.15);
+
+        }
+
+        h1{
+            font-size:70px;
+            margin:0;
+            line-height:1;
+        }
+
+        .blue{
+            color:#1e90ff;
+        }
+
+        .small-title{
+            font-size:22px;
+            font-weight:bold;
+            margin-bottom:20px;
+        }
+
+        .subtitle{
+            color:#dddddd;
+            font-size:26px;
+            margin-top:25px;
+            line-height:1.5;
+        }
+
+        .doctor{
+            width:100%;
+            border-radius:25px;
+            margin-top:25px;
+            height:220px;
+            object-fit:cover;
+        }
+
+        .success{
+            margin-top:25px;
+
+            background:rgba(255,255,255,0.08);
+
+            padding:18px;
+
+            border-radius:18px;
+
+            border:1px solid rgba(255,255,255,0.1);
+
+            font-size:24px;
+        }
+
+        .ai-title{
+            margin-top:18px;
+            color:#1e90ff;
+            font-size:28px;
+        }
+
+        .input-box{
+            margin-top:25px;
+            display:flex;
+            gap:20px;
+        }
+
+        input{
+            flex:1;
+            padding:22px;
+            border:none;
+            border-radius:18px;
+            font-size:20px;
+            outline:none;
+        }
+
+        button{
+            background:#1e90ff;
+            color:white;
+
+            border:none;
+
+            padding:22px 35px;
+
+            border-radius:18px;
+
+            font-size:20px;
+
+            cursor:pointer;
+
+            font-weight:bold;
+        }
+
+        button:hover{
+            background:#0077ff;
+        }
+
+        #response{
+            margin-top:20px;
+            font-size:22px;
+            font-weight:bold;
+            color:#ffffff;
+        }
+
+        .features{
+            display:flex;
+            justify-content:space-between;
+            margin-top:35px;
+        }
+
+        .feature{
+            text-align:center;
+            font-size:18px;
+            color:#dcdcdc;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="small-title">
+            🩺 Anna Project
+        </div>
+
+        <h1>
+            Anna <br>
+            <span class="blue">Health Assistant</span>
+        </h1>
+
+        <p class="subtitle">
+            Your AI-powered health companion
+            for a healthier tomorrow.
+        </p>
+
+        <img src="{{ url_for('static', filename='images/doctor.jpg') }}" class="doctor">
+
+        <div class="success">
+            ✅ Project running successfully 🎉
+        </div>
+
+        <h2 class="ai-title">
+            Anna AI Assistant
+        </h2>
+
+        <div class="input-box">
+
+            <input
+                type="text"
+                id="symptomInput"
+                placeholder="Enter symptoms...">
+
+            <button onclick="getAdvice()">
+                Get Advice →
+            </button>
+
+        </div>
+
+        <p id="response"></p>
+
+        <div class="features">
+
+            <div class="feature">
+                🔒 <br><br>
+                Secure & Private
+            </div>
+
+            <div class="feature">
+                🧠 <br><br>
+                AI Powered
+            </div>
+
+            <div class="feature">
+                💙 <br><br>
+                Health for All
+            </div>
+
+        </div>
+
+    </div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
